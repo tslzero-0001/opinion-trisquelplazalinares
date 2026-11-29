@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buzón de Sugerencias - Trisquel</title>
+  <style>
+    :root {
+      --color-primario: #0b2545;
+      --color-secundario: #134074;
+      --color-acento: #d97706;
+      --color-suave: #eef4ed;
+      --color-borde: #cbd5e1;
+      --fondo: #f1f5f9;
+      --texto: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background-color: var(--fondo);
+      color: var(--texto);
+      display: flex;
+      justify-content: center;
+    }
+
+    .contenedor {
+      width: 100%;
+      max-width: 540px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 8px 28px rgba(11, 37, 69, 0.12);
+      overflow: hidden;
+      border: 1px solid var(--color-borde);
+    }
+
+    .encabezado {
+      background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+      color: #ffffff;
+      padding: 22px 20px 20px;
+      text-align: center;
+      border-bottom: 4px solid var(--color-acento);
+    }
+
+    .marca-trisquel {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .logo-svg {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+    }
+
+    .texto-marca {
+      text-align: left;
+      line-height: 1.1;
+    }
+
+    .nombre-empresa {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #ffffff;
+    }
+
+    .eslogan-empresa {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      color: #fcd34d;
+      text-transform: uppercase;
+    }
+
+    .encabezado h1 {
+      margin: 8px 0 12px 0;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .etiqueta-sucursal {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(252, 211, 77, 0.55);
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      color: #fef3c7;
+    }
+
+    .cuerpo {
+      padding: 20px;
+    }
+
+    .bloque-pregunta {
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .bloque-pregunta:last-of-type {
+      border-bottom: none;
+      margin-bottom: 12px;
+    }
+
+    .titulo-pregunta {
+      display: block;
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 12px;
+      color: var(--color-primario);
+    }
+
+    .rating-grupo {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rating-btn {
+      flex: 1;
+      padding: 12px 0;
+      border: 2px solid var(--color-borde);
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--color-primario);
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .rating-btn:hover {
+      border-color: var(--color-secundario);
+      background: #f8fafc;
+    }
+
+    .rating-btn.activo {
+      background: var(--color-secundario);
+      border-color: var(--color-primario);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(19, 64, 116, 0.25);
+    }
+
+    .lista-opciones {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opcion-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--color-borde);
+      border-radius: 10px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .opcion-item:hover {
+      background: var(--color-suave);
+      border-color: var(--color-secundario);
+    }
+
+    .opcion-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--color-secundario);
+      cursor: pointer;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 95px;
+      padding: 12px;
+      border: 1.5px solid var(--color-borde);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      resize: vertical;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: var(--color-secundario);
+      box-shadow: 0 0 0 3px rgba(19, 64, 116, 0.15);
+    }
+
+    .btn-enviar {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--color-secundario), var(--color-primario));
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(11, 37, 69, 0.25);
+    }
+
+    .btn-enviar:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .pantalla-exito {
+      display: none;
+      text-align: center;
+      padding: 36px 20px;
+    }
+
+    .pantalla-exito h2 {
+      color: var(--color-primario);
+      margin-bottom: 8px;
+    }
+
+    .error-msg {
+      color: #b91c1c;
+      font-size: 0.9rem;
+      text-align: center;
+      margin-top: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <div class="encabezado">
+      <div class="marca-trisquel">
+        <img
+          class="logo-svg"
+          src="./logo.svg"
+          alt="Logo Trisquel"
+        >
+        <div class="texto-marca">
+          <span class="nombre-empresa">TRISQUEL</span>
+          <span class="eslogan-empresa">¡Gana Jugando!</span>
+        </div>
+      </div>
+
+      <h1 id="tituloForm">Buzón de Sugerencias</h1>
+      <div class="etiqueta-sucursal" id="badgeSucursal">
+        📍 Cargando sucursal...
+      </div>
+    </div>
+
+    <div class="cuerpo" id="vistaFormulario">
+      <div class="bloque-pregunta">
+        <label class="titulo-pregunta" id="lblQ0">Calificación</label>
+        <div class="rating-grupo" id="grupoRating">
+          <button type="button" class="rating-btn" data-val="1">1 ★</button>
+          <button type="button" class="rating-btn" data-val="2">2 ★</button>
+          <button type="button" class="rating-btn" data-val="3">3 ★</button>
+          <button type="button" class="rating-btn" data-val="4">4 ★</button>
+          <button type="button" class="rating-btn" data-val="5">5 ★</button>
+        </div>
+      </div>
+
+      <div class="bloque-pregunta">
+        <label class="titulo-pregunta" id="lblQ1">Experiencia hoy</label>
+        <div class="lista-opciones" id="contenedorQ1"></div>
+      </div>
+
+      <div class="bloque-pregunta">
+        <label class="titulo-pregunta" id="lblQ2">Tipo de comentario</label>
+        <div class="lista-opciones" id="contenedorQ2"></div>
+      </div>
+
+      <div class="bloque-pregunta">
+        <label class="titulo-pregunta" id="lblQ3" for="txtComentario">
+          Comentario breve
+        </label>
+        <textarea
+          id="txtComentario"
+          placeholder="Escribe aquí tu comentario o sugerencia..."
+        ></textarea>
+      </div>
+
+      <button type="button" class="btn-enviar" id="btnEnviar">
+        Enviar comentario
+      </button>
+      <div class="error-msg" id="msgError"></div>
+    </div>
+
+    <div class="pantalla-exito" id="vistaExito">
+      <h2>¡Gracias por tu comentario!</h2>
+      <p>
+        Tu respuesta quedó registrada correctamente para la sucursal
+        <strong id="sucursalConfirmada"></strong>.
+      </p>
+    </div>
+  </div>
+
+  <script id="datos-config" type="application/json">
+  {
+    "sucursal": "Ejemplo",
+    "codigo": "EJEMPLO",
+    "webAppUrl": "PEGAR_AQUI_LA_URL_DEL_WEB_APP",
+    "tituloForm": "Buzón de Sugerencias",
+    "q0Titulo": "Calificación",
+    "q1Titulo": "Experiencia hoy",
+    "q2Titulo": "Tipo de comentario",
+    "q3Titulo": "Comentario breve",
+    "q1Opciones": [
+      "Atención",
+      "Tiempo de espera",
+      "Instalaciones"
+    ],
+    "q2Opciones": [
+      "Sugerencia",
+      "Queja",
+      "Reconocimiento"
+    ]
+  }
+  </script>
+
+  <script>
+    let CONFIG = {};
+    let calificacionSeleccionada = null;
+
+    try {
+      const rawJson = document.getElementById("datos-config").textContent;
+      CONFIG = JSON.parse(rawJson);
+    } catch (error) {
+      document.getElementById("badgeSucursal").textContent =
+        "⚠️ Error leyendo configuración";
+    }
+
+    if (CONFIG.sucursal) {
+      document.getElementById("tituloForm").textContent =
+        CONFIG.tituloForm || "Buzón de Sugerencias";
+
+      document.getElementById("badgeSucursal").textContent =
+        "📍 Sucursal: " + CONFIG.sucursal;
+
+      document.getElementById("sucursalConfirmada").textContent =
+        CONFIG.sucursal;
+
+      document.getElementById("lblQ0").textContent =
+        CONFIG.q0Titulo || "Calificación";
+
+      document.getElementById("lblQ1").textContent =
+        CONFIG.q1Titulo || "Experiencia hoy";
+
+      document.getElementById("lblQ2").textContent =
+        CONFIG.q2Titulo || "Tipo de comentario";
+
+      document.getElementById("lblQ3").textContent =
+        CONFIG.q3Titulo || "Comentario breve";
+
+      renderCheckboxes(
+        "contenedorQ1",
+        "q1",
+        CONFIG.q1Opciones || []
+      );
+
+      renderCheckboxes(
+        "contenedorQ2",
+        "q2",
+        CONFIG.q2Opciones || []
+      );
+    }
+
+    document.querySelectorAll(".rating-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".rating-btn").forEach(function (item) {
+          item.classList.remove("activo");
+        });
+
+        btn.classList.add("activo");
+        calificacionSeleccionada = btn.getAttribute("data-val");
+      });
+    });
+
+    function renderCheckboxes(contenedorId, nombreGrupo, opciones) {
+      const contenedor = document.getElementById(contenedorId);
+
+      opciones.forEach(function (texto) {
+        const label = document.createElement("label");
+        label.className = "opcion-item";
+
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.name = nombreGrupo;
+        input.value = texto;
+
+        const span = document.createElement("span");
+        span.textContent = texto;
+
+        label.appendChild(input);
+        label.appendChild(span);
+        contenedor.appendChild(label);
+      });
+    }
+
+    function obtenerSeleccionados(nombreGrupo) {
+      return Array.from(
+        document.querySelectorAll(
+          'input[name="' + nombreGrupo + '"]:checked'
+        )
+      ).map(function (elemento) {
+        return elemento.value;
+      });
+    }
+
+    document
+      .getElementById("btnEnviar")
+      .addEventListener("click", enviarFormulario);
+
+    function enviarFormulario() {
+      const btn = document.getElementById("btnEnviar");
+      const msgError = document.getElementById("msgError");
+
+      msgError.style.display = "none";
+
+      const experiencia = obtenerSeleccionados("q1");
+      const tipo = obtenerSeleccionados("q2");
+      const comentario =
+        document.getElementById("txtComentario").value;
+
+      if (
+        !calificacionSeleccionada &&
+        experiencia.length === 0 &&
+        tipo.length === 0 &&
+        comentario.trim() === ""
+      ) {
+        msgError.textContent =
+          "Por favor selecciona una calificación o escribe un comentario antes de enviar.";
+        msgError.style.display = "block";
+        return;
+      }
+
+      if (
+        !CONFIG.webAppUrl ||
+        CONFIG.webAppUrl === "PEGAR_AQUI_LA_URL_DEL_WEB_APP"
+      ) {
+        msgError.textContent =
+          "Falta configurar la URL del Web App.";
+        msgError.style.display = "block";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Enviando...";
+
+      const payload = {
+        codigo: CONFIG.codigo,
+        trato: calificacionSeleccionada,
+        experiencia: experiencia,
+        tipoComentario: tipo,
+        comentario: comentario
+      };
+
+      fetch(CONFIG.webAppUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(payload)
+      })
+        .then(function (respuesta) {
+          return respuesta.json();
+        })
+        .then(function (data) {
+          if (data.ok) {
+            document
+              .getElementById("vistaFormulario")
+              .style.display = "none";
+
+            document
+              .getElementById("vistaExito")
+              .style.display = "block";
+          } else {
+            throw new Error(
+              data.error || "Error al registrar"
+            );
+          }
+        })
+        .catch(function (error) {
+          btn.disabled = false;
+          btn.textContent = "Enviar comentario";
+          msgError.textContent =
+            "Ocurrió un error al enviar: " + error.message;
+          msgError.style.display = "block";
+        });
+    }
+  </script>
+</body>
+</html>
