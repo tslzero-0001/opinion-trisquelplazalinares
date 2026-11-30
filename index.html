@@ -221,13 +221,13 @@
       cursor: not-allowed;
     }
 
-    .pantalla-exito {
+    .pantalla-exito, .pantalla-invalida {
       display: none;
       text-align: center;
       padding: 36px 20px;
     }
 
-    .pantalla-exito h2 {
+    .pantalla-exito h2, .pantalla-invalida h2 {
       color: var(--color-primario);
       margin-bottom: 8px;
     }
@@ -249,6 +249,7 @@
           class="logo-svg"
           src="./logo.png"
           alt="Logo Trisquel"
+          onerror="this.style.display='none'"
         >
         <div class="texto-marca">
           <span class="nombre-empresa">TRISQUEL</span>
@@ -260,6 +261,11 @@
       <div class="etiqueta-sucursal" id="badgeSucursal">
         📍 Cargando sucursal...
       </div>
+    </div>
+
+    <div class="pantalla-invalida" id="vistaInvalida">
+      <h2>⚠️ Código QR no válido</h2>
+      <p>Por favor escanea el código QR oficial ubicado dentro de tu sucursal Trisquel.</p>
     </div>
 
     <div class="cuerpo" id="vistaFormulario">
@@ -309,74 +315,78 @@
     </div>
   </div>
 
-  <script id="datos-config" type="application/json">
-  {
-    "sucursal": "Ejemplo",
-    "codigo": "EJEMPLO",
-    "webAppUrl": "PEGAR_AQUI_LA_URL_DEL_WEB_APP",
-    "tituloForm": "Buzón de Sugerencias",
-    "q0Titulo": "Calificación",
-    "q1Titulo": "Experiencia hoy",
-    "q2Titulo": "Tipo de comentario",
-    "q3Titulo": "Comentario breve",
-    "q1Opciones": [
-      "Atención",
-      "Tiempo de espera",
-      "Instalaciones"
-    ],
-    "q2Opciones": [
-      "Sugerencia",
-      "Queja",
-      "Reconocimiento"
-    ]
-  }
-  </script>
-
   <script>
-    let CONFIG = {};
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyDw4ShRbL2J-28QO0qi3cv4vg9edc0lRJFsi-7elrSnod44NY4FaDf-FtZM9TGyDDW4A/exec";
+
+    const SUCURSALES = {
+      "ofc001": "001 Central",
+      "jrz002": "002 Juárez",
+      "rvd003": "003 Rio Verde",
+      "rgz004": "004 Rodrigo Gómez",
+      "vlp005": "005 Villegas Plaza",
+      "all006": "006 Allende",
+      "esc007": "007 Escondida",
+      "cer008": "008 Cerrito",
+      "hgo009": "009 Hidalgo",
+      "hua010": "010 Hualahuises",
+      "gal011": "011 Galeana",
+      "fov012": "012 Fovissste",
+      "prv013": "013 Provileón",
+      "vls014": "014 Villaseca",
+      "alv015": "015 Alvarado",
+      "fom016": "016 Fomerrey",
+      "str017": "017 Santa Rosa",
+      "mar051": "051 Misión Arboledas",
+      "vca089": "089 V. Carranza",
+      "mrv097": "097 Misiones de Rio Verde",
+      "mvl100": "100 Misión Villegas",
+      "lam101": "101 Lampazos",
+      "hgd134": "134 Hacienda de Guadalupe",
+      "dcc245": "245 De la Cascada Cerrito",
+      "trh202": "202 Tres Hermanos",
+      "pet208": "208 Petaca",
+      "pbs209": "209 Pablo Salce"
+    };
+
+    const CONFIG_PREGUNTAS = {
+      tituloForm: "Buzón de Sugerencias",
+      q0Titulo: "Calificación",
+      q1Titulo: "Experiencia hoy",
+      q2Titulo: "Tipo de comentario",
+      q3Titulo: "Comentario breve",
+      q1Opciones: [
+        "Atención",
+        "Tiempo de espera",
+        "Instalaciones"
+      ],
+      q2Opciones: [
+        "Sugerencia",
+        "Queja",
+        "Reconocimiento"
+      ]
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const codigoSucursal = (params.get("s") || "").trim().toLowerCase();
+    const nombreSucursal = SUCURSALES[codigoSucursal];
     let calificacionSeleccionada = null;
 
-    try {
-      const rawJson = document.getElementById("datos-config").textContent;
-      CONFIG = JSON.parse(rawJson);
-    } catch (error) {
-      document.getElementById("badgeSucursal").textContent =
-        "⚠️ Error leyendo configuración";
-    }
+    if (!nombreSucursal) {
+      document.getElementById("badgeSucursal").textContent = "⚠️ Sucursal no identificada";
+      document.getElementById("vistaFormulario").style.display = "none";
+      document.getElementById("vistaInvalida").style.display = "block";
+    } else {
+      document.getElementById("tituloForm").textContent = CONFIG_PREGUNTAS.tituloForm;
+      document.getElementById("badgeSucursal").textContent = "📍 Sucursal: " + nombreSucursal;
+      document.getElementById("sucursalConfirmada").textContent = nombreSucursal;
 
-    if (CONFIG.sucursal) {
-      document.getElementById("tituloForm").textContent =
-        CONFIG.tituloForm || "Buzón de Sugerencias";
+      document.getElementById("lblQ0").textContent = CONFIG_PREGUNTAS.q0Titulo;
+      document.getElementById("lblQ1").textContent = CONFIG_PREGUNTAS.q1Titulo;
+      document.getElementById("lblQ2").textContent = CONFIG_PREGUNTAS.q2Titulo;
+      document.getElementById("lblQ3").textContent = CONFIG_PREGUNTAS.q3Titulo;
 
-      document.getElementById("badgeSucursal").textContent =
-        "📍 Sucursal: " + CONFIG.sucursal;
-
-      document.getElementById("sucursalConfirmada").textContent =
-        CONFIG.sucursal;
-
-      document.getElementById("lblQ0").textContent =
-        CONFIG.q0Titulo || "Calificación";
-
-      document.getElementById("lblQ1").textContent =
-        CONFIG.q1Titulo || "Experiencia hoy";
-
-      document.getElementById("lblQ2").textContent =
-        CONFIG.q2Titulo || "Tipo de comentario";
-
-      document.getElementById("lblQ3").textContent =
-        CONFIG.q3Titulo || "Comentario breve";
-
-      renderCheckboxes(
-        "contenedorQ1",
-        "q1",
-        CONFIG.q1Opciones || []
-      );
-
-      renderCheckboxes(
-        "contenedorQ2",
-        "q2",
-        CONFIG.q2Opciones || []
-      );
+      renderCheckboxes("contenedorQ1", "q1", CONFIG_PREGUNTAS.q1Opciones);
+      renderCheckboxes("contenedorQ2", "q2", CONFIG_PREGUNTAS.q2Opciones);
     }
 
     document.querySelectorAll(".rating-btn").forEach(function (btn) {
@@ -384,7 +394,6 @@
         document.querySelectorAll(".rating-btn").forEach(function (item) {
           item.classList.remove("activo");
         });
-
         btn.classList.add("activo");
         calificacionSeleccionada = btn.getAttribute("data-val");
       });
@@ -392,7 +401,6 @@
 
     function renderCheckboxes(contenedorId, nombreGrupo, opciones) {
       const contenedor = document.getElementById(contenedorId);
-
       opciones.forEach(function (texto) {
         const label = document.createElement("label");
         label.className = "opcion-item";
@@ -413,28 +421,22 @@
 
     function obtenerSeleccionados(nombreGrupo) {
       return Array.from(
-        document.querySelectorAll(
-          'input[name="' + nombreGrupo + '"]:checked'
-        )
+        document.querySelectorAll('input[name="' + nombreGrupo + '"]:checked')
       ).map(function (elemento) {
         return elemento.value;
       });
     }
 
-    document
-      .getElementById("btnEnviar")
-      .addEventListener("click", enviarFormulario);
+    document.getElementById("btnEnviar").addEventListener("click", enviarFormulario);
 
     function enviarFormulario() {
       const btn = document.getElementById("btnEnviar");
       const msgError = document.getElementById("msgError");
-
       msgError.style.display = "none";
 
       const experiencia = obtenerSeleccionados("q1");
       const tipo = obtenerSeleccionados("q2");
-      const comentario =
-        document.getElementById("txtComentario").value;
+      const comentario = document.getElementById("txtComentario").value;
 
       if (
         !calificacionSeleccionada &&
@@ -442,18 +444,7 @@
         tipo.length === 0 &&
         comentario.trim() === ""
       ) {
-        msgError.textContent =
-          "Por favor selecciona una calificación o escribe un comentario antes de enviar.";
-        msgError.style.display = "block";
-        return;
-      }
-
-      if (
-        !CONFIG.webAppUrl ||
-        CONFIG.webAppUrl === "PEGAR_AQUI_LA_URL_DEL_WEB_APP"
-      ) {
-        msgError.textContent =
-          "Falta configurar la URL del Web App.";
+        msgError.textContent = "Por favor selecciona una calificación o escribe un comentario antes de enviar.";
         msgError.style.display = "block";
         return;
       }
@@ -462,43 +453,29 @@
       btn.textContent = "Enviando...";
 
       const payload = {
-        codigo: CONFIG.codigo,
+        codigo: codigoSucursal,
         trato: calificacionSeleccionada,
         experiencia: experiencia,
         tipoComentario: tipo,
         comentario: comentario
       };
 
-      fetch(CONFIG.webAppUrl, {
+      fetch(WEB_APP_URL, {
         method: "POST",
+        mode: "no-cors",
         headers: {
           "Content-Type": "text/plain;charset=utf-8"
         },
         body: JSON.stringify(payload)
       })
-        .then(function (respuesta) {
-          return respuesta.json();
-        })
-        .then(function (data) {
-          if (data.ok) {
-            document
-              .getElementById("vistaFormulario")
-              .style.display = "none";
-
-            document
-              .getElementById("vistaExito")
-              .style.display = "block";
-          } else {
-            throw new Error(
-              data.error || "Error al registrar"
-            );
-          }
+        .then(function () {
+          document.getElementById("vistaFormulario").style.display = "none";
+          document.getElementById("vistaExito").style.display = "block";
         })
         .catch(function (error) {
           btn.disabled = false;
           btn.textContent = "Enviar comentario";
-          msgError.textContent =
-            "Ocurrió un error al enviar: " + error.message;
+          msgError.textContent = "Ocurrió un error al enviar: " + error.message;
           msgError.style.display = "block";
         });
     }
