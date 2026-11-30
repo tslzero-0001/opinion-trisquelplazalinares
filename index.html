@@ -270,7 +270,7 @@
 
     <div class="cuerpo" id="vistaFormulario">
       <div class="bloque-pregunta">
-        <label class="titulo-pregunta" id="lblQ0">Calificación</label>
+        <label class="titulo-pregunta" id="lblQ0">¿Cómo califica el trato que recibe en la sucursal?</label>
         <div class="rating-grupo" id="grupoRating">
           <button type="button" class="rating-btn" data-val="1">1 ★</button>
           <button type="button" class="rating-btn" data-val="2">2 ★</button>
@@ -281,18 +281,18 @@
       </div>
 
       <div class="bloque-pregunta">
-        <label class="titulo-pregunta" id="lblQ1">Experiencia hoy</label>
+        <label class="titulo-pregunta" id="lblQ1">¿Cómo fue su experiencia hoy en la sucursal?</label>
         <div class="lista-opciones" id="contenedorQ1"></div>
       </div>
 
       <div class="bloque-pregunta">
-        <label class="titulo-pregunta" id="lblQ2">Tipo de comentario</label>
+        <label class="titulo-pregunta" id="lblQ2">¿Qué tipo de comentario nos quiere dejar?</label>
         <div class="lista-opciones" id="contenedorQ2"></div>
       </div>
 
       <div class="bloque-pregunta">
         <label class="titulo-pregunta" id="lblQ3" for="txtComentario">
-          Comentario breve
+          Cuéntanos brevemente qué pasó o qué podemos mejorar
         </label>
         <textarea
           id="txtComentario"
@@ -350,19 +350,22 @@
 
     const CONFIG_PREGUNTAS = {
       tituloForm: "Buzón de Sugerencias",
-      q0Titulo: "Calificación",
-      q1Titulo: "Experiencia hoy",
-      q2Titulo: "Tipo de comentario",
-      q3Titulo: "Comentario breve",
+      q0Titulo: "¿Cómo califica el trato que recibe en la sucursal?",
+      q1Titulo: "¿Cómo fue su experiencia hoy en la sucursal?",
+      q2Titulo: "¿Qué tipo de comentario nos quiere dejar?",
+      q3Titulo: "Cuéntanos brevemente qué pasó o qué podemos mejorar",
       q1Opciones: [
-        "Atención",
-        "Tiempo de espera",
-        "Instalaciones"
+        "Rápida y sin problemas",
+        "Un poco lenta, pero me atendieron bien",
+        "Tardada o con fallas",
+        "Mala atención",
+        "Sucursal cerrada"
       ],
       q2Opciones: [
-        "Sugerencia",
-        "Queja",
-        "Reconocimiento"
+        "Felicitación por el servicio",
+        "Sugerencia para mejorar",
+        "Queja sobre la atención",
+        "Reporte por mal servicio o sucursal cerrada"
       ]
     };
 
